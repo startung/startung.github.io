@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modal Combat</title>
+<meta name="claude:search" content="A browser game for learning real vim keybindings. Two tracks: an Adventure dungeon crawl where hjkl movement and x/dd combat clear grid mazes and monster rooms, and a Golf track where you edit real buggy text snippets using vim motions, operators, and text objects in as few keystrokes as possible, scored with stars. Styled as a dark green-on-black terminal with a pixel-font title, vim-style status line, cheat-sheet chips, and a level-select screen with locked/unlocked progression saved locally.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <h1>MODAL COMBAT</h1>
+      <span class="tagline">learn vim the hard way</span>
+    </div>
+    <div class="totals">
+      <span id="topbar-totals">0 / 63 ★</span>
+      <button class="btn ghost" id="btn-help">? Reference</button>
+      <button class="btn ghost" id="btn-quit">Level Select</button>
+    </div>
+  </header>
+
+  <main id="view-root">
+    <section id="menu-view"></section>
+
+    <section id="play-view" hidden>
+      <div id="play-main">
+        <div id="level-header"></div>
+        <div id="cheatsheet"></div>
+        <div id="buffer-wrap"><div id="buffer"></div></div>
+        <div id="statusline"></div>
+      </div>
+      <aside id="play-side"></aside>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <kbd>Esc</kbd> cancels a pending command &nbsp; <kbd>?</kbd> opens this reference anytime &nbsp; arrow keys are intentionally disabled — use <kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd>
+  </footer>
+</div>
+
+<div id="bell-flash"></div>
+
+<div id="win-overlay" hidden></div>
+
+<div id="help-modal" hidden>
+  <div id="help-card">
+    <h2>Command Reference</h2>
+    <div id="help-card-body"></div>
+    <div id="help-close-row"><button class="btn primary" id="help-close">Close</button></div>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
